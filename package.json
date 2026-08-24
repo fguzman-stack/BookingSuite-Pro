@@ -1,0 +1,44 @@
+{
+  "name": "bookingsuite-pro",
+  "version": "1.0.0",
+  "description": "Premium HTML/CSS/JS template for service booking and scheduling",
+  "main": "index.html",
+  "scripts": {
+    "dev": "npx http-server . -p 3000 -o",
+    "build": "npm run minify-css && npm run minify-js",
+    "minify-css": "cleancss -o assets/css/bookingsuite.min.css assets/css/bookingsuite.css && cleancss -o assets/css/bookingsuite-dashboard.min.css assets/css/bookingsuite-dashboard.css",
+    "minify-js": "uglifyjs assets/js/bookingsuite.js -o assets/js/bookingsuite.min.js && uglifyjs assets/js/bookingsuite-dashboard.js -o assets/js/bookingsuite-dashboard.min.js",
+    "optimize-images": "imagemin assets/img/demo/* --out-dir=assets/img/demo/optimized && imagemin assets/img/placeholders/* --out-dir=assets/img/placeholders/optimized"
+  },
+  "keywords": [
+    "booking",
+    "template",
+    "html",
+    "css",
+    "javascript",
+    "appointment",
+    "scheduling",
+    "business",
+    "thememforest",
+    "premium"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "devDependencies": {
+    "clean-css": "^5.3.3",
+    "clean-css-cli": "^5.6.2",
+    "http-server": "^14.1.1",
+    "imagemin": "^9.0.1",
+    "imagemin-cli": "^8.0.0",
+    "imagemin-mozjpeg": "^10.0.0",
+    "imagemin-pngquant": "^10.0.0",
+    "terser": "^5.44.1",
+    "uglify-js": "^3.17.4"
+  },
+  "dependencies": {
+    "bootstrap": "^5.3.2",
+    "chart.js": "^4.4.0",
+    "flatpickr": "^4.6.13",
+    "swiper": "^10.3.1"
+  }
+}

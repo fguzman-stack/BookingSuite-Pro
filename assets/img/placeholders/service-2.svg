@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="100%" height="100%">
+  <defs>
+    <linearGradient id="s2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#064e3b"/>
+      <stop offset="100%" stop-color="#022c22"/>
+    </linearGradient>
+    <linearGradient id="glow2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="400" rx="20" fill="url(#s2)"/>
+  <circle cx="300" cy="180" r="110" fill="#065f46" opacity="0.3"/>
+  <circle cx="300" cy="180" r="85" fill="url(#glow2)" opacity="0.15"/>
+  
+  <!-- Spa / Facial Flower Lotus Icon -->
+  <g transform="translate(250, 120)">
+    <path d="M 50 10 C 65 40 85 60 95 80 C 65 80 40 60 50 10 Z" fill="url(#glow2)"/>
+    <path d="M 50 10 C 35 40 15 60 5 80 C 35 80 60 60 50 10 Z" fill="url(#glow2)" opacity="0.8"/>
+    <path d="M 50 30 C 50 65 30 75 5 80 C 25 85 75 85 95 80 C 70 75 50 65 50 30 Z" fill="#a7f3d0"/>
+  </g>
+  <text x="300" y="290" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="700" text-anchor="middle">Hydrating Organic Facial</text>
+  <text x="300" y="320" fill="#a7f3d0" font-family="system-ui" font-size="14" text-anchor="middle">Deep pore cleanse • Botanical mask • 60 min</text>
+  <rect x="250" y="340" width="100" height="30" rx="15" fill="#10b981"/>
+  <text x="300" y="360" fill="#022c22" font-family="system-ui" font-size="14" font-weight="800" text-anchor="middle">$65.00</text>
+</svg>

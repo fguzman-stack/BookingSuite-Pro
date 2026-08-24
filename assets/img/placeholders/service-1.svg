@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="100%" height="100%">
+  <defs>
+    <linearGradient id="s1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="glow1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="400" rx="20" fill="url(#s1)"/>
+  <circle cx="300" cy="180" r="110" fill="#334155" opacity="0.3"/>
+  <circle cx="300" cy="180" r="85" fill="url(#glow1)" opacity="0.15"/>
+  
+  <!-- Barber Scissors & Comb Icon Illustration -->
+  <g transform="translate(235, 115)">
+    <!-- Scissor 1 -->
+    <path d="M 40 40 L 90 90 M 40 40 Q 25 35 25 20 Q 25 5 40 5 Q 55 5 55 20 L 70 55" stroke="#f59e0b" stroke-width="6" stroke-linecap="round" fill="none"/>
+    <!-- Scissor 2 -->
+    <path d="M 90 40 L 40 90 M 90 40 Q 105 35 105 20 Q 105 5 90 5 Q 75 5 75 20 L 60 55" stroke="#f59e0b" stroke-width="6" stroke-linecap="round" fill="none"/>
+    <!-- Pivot screw -->
+    <circle cx="65" cy="65" r="5" fill="#ffffff"/>
+  </g>
+  <text x="300" y="290" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="700" text-anchor="middle">Master Haircut &amp; Styling</text>
+  <text x="300" y="320" fill="#94a3b8" font-family="system-ui" font-size="14" text-anchor="middle">Precision scissor cut • Hot towel finish • 45 min</text>
+  <!-- Price Pill -->
+  <rect x="250" y="340" width="100" height="30" rx="15" fill="#f59e0b"/>
+  <text x="300" y="360" fill="#0f172a" font-family="system-ui" font-size="14" font-weight="800" text-anchor="middle">$35.00</text>
+</svg>

@@ -1,0 +1,5 @@
+/* Overrides to fix navbar toggler and theme switcher overlap */
+.navbar-expand-lg .navbar-toggler{display:none !important}
+.niche-switcher{position:fixed;z-index:9999}
+@media (min-width:992px){.niche-switcher{top:20px !important;right:20px !important}}
+@media (max-width:991.98px){.niche-switcher{top:auto !important;bottom:20px !important;right:16px !important}}

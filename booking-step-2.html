@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book - Step 2 | BookingSuite Pro</title>
+    <meta name="description" content="Complete your personal details - BookingSuite Pro">
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="assets/css/bookingsuite.css" rel="stylesheet">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="assets/img/favicon.ico">
+</head>
+<body data-bs-theme="light" data-theme="default">
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="index.html"><span class="brand-mark">◈</span> BookingSuite Pro</a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><i class="fas fa-bars"></i></button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        <li class="nav-item"><a class="nav-link" href="dashboard/login.html">Dashboard</a></li>
+        <li class="nav-item ms-lg-2 dropdown"><button class="btn btn-ghost dropdown-toggle" data-bs-toggle="dropdown"><i class="fas fa-palette me-1"></i> Theme</button><ul class="dropdown-menu dropdown-menu-end"><li><button class="dropdown-item" data-theme-value="default">Default</button></li><li><button class="dropdown-item" data-theme-value="light">Light</button></li><li><button class="dropdown-item" data-theme-value="dark">Dark</button></li><li><hr class="dropdown-divider"></li><li><button class="dropdown-item" data-niche-value="barber">Barber</button></li><li><button class="dropdown-item" data-niche-value="spa">Spa</button></li><li><button class="dropdown-item" data-niche-value="clinic">Clinic</button></li><li><button class="dropdown-item" data-niche-value="fitness">Fitness</button></li></ul></div></li>
+        <li class="nav-item ms-lg-2"><a href="booking-step-1.html" class="btn btn-primary">Book now <i class="fas fa-arrow-right ms-2"></i></a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+    <!-- Booking Progress -->
+    <section class="py-4 bg-light border-bottom">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div class="d-flex align-items-center">
+                            <div class="progress-step completed">
+                                <div class="step-number">1</div>
+                                <div class="step-label">Service & Date</div>
+                            </div>
+                            <div class="progress-line"></div>
+                            <div class="progress-step active">
+                                <div class="step-number">2</div>
+                                <div class="step-label">Customer Details</div>
+                            </div>
+                            <div class="progress-line"></div>
+                            <div class="progress-step">
+                                <div class="step-number">3</div>
+                                <div class="step-label">Confirmation</div>
+                            </div>
+                        </div>
+                        <div class="text-muted">
+                            <i class="fas fa-clock me-1"></i>1-3 minutes
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Step 2 Content -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8">
+                    <!-- Customer Information Form -->
+                    <div class="card shadow-sm mb-4">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="mb-0">
+                                <i class="fas fa-user me-2"></i>Complete Your Personal Details
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <form id="customerForm" novalidate>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="firstName" class="form-label">First Name <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control" id="firstName" required>
+                                        <div class="invalid-feedback">
+                                            Please enter your first name.
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="lastName" class="form-label">Last Name <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control" id="lastName" required>
+                                        <div class="invalid-feedback">
+                                            Please enter your last name.
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="email" class="form-label">Email <span class="text-danger">*</span></label>
+                                        <input type="email" class="form-control" id="email" required>
+                                        <div class="invalid-feedback">
+                                            Please enter a valid email.
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="phone" class="form-label">Phone <span class="text-danger">*</span></label>
+                                        <input type="tel" class="form-control" id="phone" required>
+                                        <div class="invalid-feedback">
+                                            Please enter your phone.
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="notes" class="form-label">Additional notes (optional)</label>
+                                    <textarea class="form-control" id="notes" rows="3" placeholder="Anything we should know? (allergies, preferences, etc.)"></textarea>
+                                </div>
+                                
+                                <div class="form-check mb-3">
+                                    <input class="form-check-input" type="checkbox" id="terms" required>
+                                    <label class="form-check-label" for="terms">
+                                        I accept the <a href="#" data-bs-toggle="modal" data-bs-target="#termsModal">terms & conditions</a> <span class="text-danger">*</span>
+                                    </label>
+                                    <div class="invalid-feedback">
+                                        You must accept the terms & conditions.
+                                    </div>
+                                </div>
+                                
+                                <div class="d-flex justify-content-between">
+                                    <a href="booking-step-1.html" class="btn btn-outline-secondary">
+                                        <i class="fas fa-arrow-left me-2"></i>Back
+                                    </a>
+                                    <button type="submit" class="btn btn-primary">
+                                        Continue <i class="fas fa-arrow-right ms-2"></i>
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Booking Summary -->
+                <div class="col-lg-4">
+                    <div class="card shadow-sm sticky-top" style="top: 100px;">
+                        <div class="card-header bg-light">
+                            <h5 class="mb-0">
+                                <i class="fas fa-clipboard-list me-2"></i>Booking Summary
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <div id="bookingSummaryStep2">
+                                <div class="mb-3">
+                                    <h6 class="fw-bold mb-1">Service</h6>
+                                    <p id="serviceNameStep2" class="mb-0 text-muted"></p>
+                                </div>
+                                <div class="mb-3">
+                                    <h6 class="fw-bold mb-1">Date</h6>
+                                    <p id="serviceDateStep2" class="mb-0 text-muted"></p>
+                                </div>
+                                <div class="mb-3">
+                                    <h6 class="fw-bold mb-1">Time</h6>
+                                    <p id="serviceTimeStep2" class="mb-0 text-muted"></p>
+                                </div>
+                                <hr>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <h6 class="fw-bold mb-0">Total</h6>
+                                    <h5 id="totalPriceStep2" class="text-primary fw-bold mb-0"></h5>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Terms Modal -->
+    <div class="modal fade" id="termsModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Terms & Conditions</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <h6>Cancellation Policy</h6>
+                    <p>You may cancel your appointment up to 24 hours before the scheduled time free of charge. Cancellations made less than 24 hours in advance are subject to a 50% service fee.</p>
+                    
+                    <h6>Punctuality</h6>
+                    <p>We recommend arriving 10 minutes before your scheduled appointment. If you arrive late, we may need to shorten your service to avoid impacting other clients.</p>
+                    
+                    <h6>Refund Policy</h6>
+                    <p>Unused services are non-refundable. However, we can reschedule your appointment if you notify us at least 24 hours in advance.</p>
+                    
+                    <h6>Privacy</h6>
+                    <p>Your personal data will only be used to manage your appointment and will not be shared with third parties.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h5 class="fw-bold mb-3">
+                        <i class="fas fa-calendar-check me-2"></i>BookingSuite Pro
+                    </h5>
+                    <p>The complete solution for managing online service bookings. Perfect for businesses of any size.</p>
+                    <div class="social-links">
+                        <a href="#" class="text-white me-3"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h6 class="fw-bold mb-3">Links</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="text-light text-decoration-none">Home</a></li>
+                        <li><a href="services.html" class="text-light text-decoration-none">Services</a></li>
+                        <li><a href="about.html" class="text-light text-decoration-none">About</a></li>
+                        <li><a href="contact.html" class="text-light text-decoration-none">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h6 class="fw-bold mb-3">Services</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="services.html" class="text-light text-decoration-none">Barber Shop</a></li>
+                        <li><a href="services.html" class="text-light text-decoration-none">Spa</a></li>
+                        <li><a href="services.html" class="text-light text-decoration-none">Clinic</a></li>
+                        <li><a href="services.html" class="text-light text-decoration-none">Fitness</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <h6 class="fw-bold mb-3">Contact</h6>
+                    <p><i class="fas fa-map-marker-alt me-2"></i>123 Main Street, City</p>
+                    <p><i class="fas fa-phone me-2"></i>+1 234 567 890</p>
+                    <p><i class="fas fa-envelope me-2"></i>info@bookingsuitepro.com</p>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="mb-0">&copy; 2024 BookingSuite Pro. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <a href="#" class="text-light text-decoration-none me-3">Terms</a>
+                    <a href="#" class="text-light text-decoration-none">Privacy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Booking Suite JS -->
+    <script src="assets/js/bookingsuite.js"></script>
+
+    <script>
+        // Initialize booking step 2
+        document.addEventListener('DOMContentLoaded', function() {
+            const bookingSuite = new BookingSuite();
+            bookingSuite.initBookingStep2();
+        });
+    </script>
+</body>
+</html>

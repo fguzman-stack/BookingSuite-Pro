@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookingSuite Pro — Bookings that convert. Design that sells.</title>
+    <meta name="description" content="Premium booking template for barbers, clinics, spas & studios. 4 niches, light/dark, dashboard, and a booking flow that actually converts.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>◈</text></svg>">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css">
+    <link rel="stylesheet" href="../assets/css/bookingsuite.css">
+</head>
+<body data-theme="default" data-bs-theme="light">
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <span class="brand-mark"><i class="fas fa-sparkles"></i>◈</span>
+                BookingSuite Pro
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link active" href="#hero">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#bento">Product</a></li>
+                    <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                    <li class="nav-item"><a class="nav-link" href="documentation/index.html">Docs</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../dashboard/login.html"><i class="fas fa-chart-line me-1"></i> Dashboard</a></li>
+                    <li class="nav-item ms-lg-2">
+                        <div class="dropdown">
+                            <button class="btn btn-ghost dropdown-toggle" data-bs-toggle="dropdown"><i class="fas fa-palette me-1"></i> Theme</button>
+                            <ul class="dropdown-menu dropdown-menu-end shadow-soft">
+                                <li><button class="dropdown-item" data-theme-value="default">Default</button></li>
+                                <li><button class="dropdown-item" data-theme-value="light">Light</button></li>
+                                <li><button class="dropdown-item" data-theme-value="dark">Dark</button></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><h6 class="dropdown-header">Niche</h6></li>
+                                <li><button class="dropdown-item" data-niche-value="barber">Barber Shop</button></li>
+                                <li><button class="dropdown-item" data-niche-value="spa">Wellness Spa</button></li>
+                                <li><button class="dropdown-item" data-niche-value="clinic">Medical Clinic</button></li>
+                                <li><button class="dropdown-item" data-niche-value="fitness">Fitness Center</button></li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="nav-item ms-lg-2"><a href="booking-step-1.html" class="btn btn-primary">Book now <i class="fas fa-arrow-right ms-2"></i></a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section id="hero" class="hero-section">
+        <div class="container">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-6">
+                    <div class="hero-badge">
+                        <span class="dot"><i class="fas fa-bolt"></i></span>
+                        New — 4 niches + Dark mode + Dashboard
+                    </div>
+                    <h1 class="display-hero hero-title">Bookings that <span style="background:linear-gradient(135deg,#7C3AED,#06FFA5);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">convert.</span><br>Design that sells.</h1>
+                    <p class="hero-subtitle">BookingSuite Pro is the premium booking template for service businesses. Barber · Spa · Clinic · Fitness — one template, infinite brands. Lightning-fast, glassy, and built to turn visitors into appointments.</p>
+                    <div class="hero-cta">
+                        <a href="booking-step-1.html" class="btn btn-primary btn-lg"><i class="fas fa-calendar-plus me-2"></i> Start booking flow</a>
+                        <a href="services.html" class="btn btn-ghost btn-lg"><i class="fas fa-play me-2"></i> Explore services</a>
+                    </div>
+                    <div class="hero-trust">
+                        <div class="avatars">
+                            <img src="../assets/img/placeholders/avatar-1.svg" alt="">
+                            <img src="../assets/img/placeholders/avatar-2.svg" alt="">
+                            <img src="../assets/img/placeholders/avatar-3.svg" alt="">
+                            <img src="../assets/img/placeholders/avatar-4.svg" alt="">
+                        </div>
+                        <div>
+                            <div class="fw-bold" style="line-height:1">Trusted by 500+ businesses</div>
+                            <small class="text-muted">4.9/5 average rating • 10k+ bookings / mo</small>
+                        </div>
+                        <span class="badge rounded-pill" style="background:rgba(124,58,237,0.1); color:#7C3AED; border:1px solid rgba(124,58,237,0.15)"><i class="fas fa-shield me-1"></i> 30-day money back</span>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="hero-card slide-in-right">
+                        <div class="hero-mock-header">
+                            <span class="hero-mock-dot" style="background:#FF5F56"></span><span class="hero-mock-dot" style="background:#FFBD2E"></span><span class="hero-mock-dot" style="background:#27C93F"></span>
+                            <span class="ms-2 small fw-semibold text-muted">bookingsuite.pro — live preview</span>
+                            <span class="ms-auto badge" style="background:linear-gradient(135deg,#7C3AED,#06FFA5); color:#0A0A0F">● Live</span>
+                        </div>
+                        <div class="hero-mock-body">
+                            <div class="d-flex gap-2 mb-3">
+                                <span class="badge rounded-pill" style="background:#0A0A0F; color:white"><i class="fas fa-cut me-1"></i> Barber</span>
+                                <span class="badge rounded-pill" style="background:rgba(6,255,165,0.15); color:#065F46; border:1px solid rgba(6,255,165,0.3)">Spa</span>
+                                <span class="badge rounded-pill" style="background:rgba(124,58,237,0.1); color:#5B21B6">Clinic</span>
+                                <span class="badge rounded-pill" style="background:rgba(249,115,22,0.12); color:#9A3412">Fitness</span>
+                            </div>
+                            <div class="row g-2 mb-3">
+                                <div class="col-7">
+                                    <div class="p-3 rounded-4" style="background:linear-gradient(135deg,#7C3AED,#4F46E5); color:white">
+                                        <div class="small opacity-75">Next availability</div>
+                                        <div class="h5 mb-1">Today, 2:30 PM — Hot Towel Shave</div>
+                                        <div class="small opacity-75"><i class="fas fa-clock me-1"></i> 45 min • $35 — with Alex</div>
+                                    </div>
+                                </div>
+                                <div class="col-5">
+                                    <div class="p-3 rounded-4" style="background:rgba(10,10,15,0.04); border:1px solid var(--line)">
+                                        <div class="small fw-bold">Revenue (7d)</div>
+                                        <div class="h4 mb-0">$4,820</div>
+                                        <small class="text-success"><i class="fas fa-arrow-up me-1"></i> +12% vs last week</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mini-cal mb-3">
+                                <div class="d" style="color:var(--muted)">M</div><div class="d" style="color:var(--muted)">T</div><div class="d" style="color:var(--muted)">W</div><div class="d" style="color:var(--muted)">T</div><div class="d" style="color:var(--muted)">F</div><div class="d" style="color:var(--muted)">S</div><div class="d" style="color:var(--muted)">S</div>
+                                <div class="d">18</div><div class="d">19</div><div class="d">20</div><div class="d active">21</div><div class="d">22</div><div class="d">23</div><div class="d">24</div>
+                            </div>
+                            <div class="d-flex gap-2">
+                                <div class="mini-stat flex-fill"><span><i class="fas fa-calendar-check me-2" style="color:#7C3AED"></i> 18 appointments</span><span class="badge bg-white text-dark border">Today</span></div>
+                                <a href="../dashboard/index.html" class="btn btn-primary">Open dashboard</a>
+                            </div>
+                            <img src="../assets/img/placeholders/hero-cover.svg" alt="" class="img-fluid rounded-4 mt-3" style="border:1px solid var(--line)">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="logos-strip">
+        <div class="container">
+            <div class="logos-track">
+                <span><i class="fas fa-cut"></i> BARBERSHOP</span>
+                <span>•</span>
+                <span><i class="fas fa-spa"></i> WELLNESS SPA</span>
+                <span>•</span>
+                <span><i class="fas fa-heart-pulse"></i> MEDICAL CLINIC</span>
+                <span>•</span>
+                <span><i class="fas fa-dumbbell"></i> FITNESS CENTER</span>
+                <span>•</span>
+                <span>BOOKINGSUITE PRO</span>
+                <span>•</span>
+                <span>STRIPE • GOOGLE CAL • ZOOM • WHATSAPP</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- BENTO BENEFITS -->
+    <section id="bento" class="section">
+        <div class="container">
+            <div class="section-head fade-in">
+                <div class="eyebrow justify-content-center">Why BookingSuite Pro</div>
+                <h2>Everything you need to turn “maybe” into <em style="font-style:normal; background:linear-gradient(135deg,#7C3AED,#06FFA5); -webkit-background-clip:text; -webkit-text-fill-color:transparent">booked</em>.</h2>
+                <p>Not another pretty template. A conversion system: stunning UI, instant booking flow, and a dashboard your team will actually love.</p>
+            </div>
+            <div class="bento">
+                <div class="bento-item bento-8 featured">
+                    <div class="icon-bubble"><i class="fas fa-bolt"></i></div>
+                    <h3 class="mt-3">Booking in 3 taps. Zero friction.</h3>
+                    <p>Service → Date & time → Confirm. That’s it. Guest checkout, Apple/Google Pay ready, and WhatsApp / email confirmations built-in.</p>
+                    <div class="d-flex gap-2 mt-3 flex-wrap">
+                        <span class="badge rounded-pill bg-white text-dark"><i class="fas fa-check me-1"></i> Guest checkout</span>
+                        <span class="badge rounded-pill bg-white text-dark"><i class="fas fa-check me-1"></i> No account required</span>
+                        <span class="badge rounded-pill bg-white text-dark"><i class="fas fa-check me-1"></i> Reminders</span>
+                    </div>
+                </div>
+                <div class="bento-item bento-4">
+                    <div class="icon-bubble"><i class="fas fa-mobile-screen"></i></div>
+                    <h4 class="mt-3">100% responsive</h4>
+                    <p class="text-muted">Thumb-friendly on mobile, gorgeous on desktop. Your clients book from anywhere — even Instagram bio.</p>
+                    <div class="mt-2 small fw-semibold"><i class="fas fa-arrow-up-right-dots me-1" style="color:#06FFA5"></i> 80% fewer phone calls</div>
+                </div>
+                <div class="bento-item bento-4">
+                    <div class="icon-bubble"><i class="fas fa-chart-line"></i></div>
+                    <h4 class="mt-3">Revenue analytics</h4>
+                    <p class="text-muted">Dashboard with 7-day charts, popular services, revenue, and upcoming appointments. Export-ready.</p>
+                    <a href="../dashboard/index.html" class="small fw-bold" style="color:var(--violet)">Open dashboard →</a>
+                </div>
+                <div class="bento-item bento-4">
+                    <div class="icon-bubble"><i class="fas fa-shield-halved"></i></div>
+                    <h4 class="mt-3">Secure & fast</h4>
+                    <p class="text-muted">Clean HTML/CSS/JS, no heavy builders. Optimized assets, lazy images, and localStorage demo data.</p>
+                </div>
+                <div class="bento-item bento-4">
+                    <div class="icon-bubble"><i class="fas fa-wand-magic-sparkles"></i></div>
+                    <h4 class="mt-3">4 niches, one code</h4>
+                    <p class="text-muted">Barber, Spa, Clinic, Fitness — each with its own palette, services, and copy. Switch instantly.</p>
+                    <div class="d-flex gap-2 flex-wrap mt-2">
+                        <a href="?niche=barber" class="badge rounded-pill text-decoration-none" style="background:#0A0A0F;color:white">Barber</a>
+                        <a href="?niche=spa" class="badge rounded-pill text-decoration-none" style="background:#065F46;color:white">Spa</a>
+                        <a href="?niche=clinic" class="badge rounded-pill text-decoration-none" style="background:#1E40AF;color:white">Clinic</a>
+                        <a href="?niche=fitness" class="badge rounded-pill text-decoration-none" style="background:#9A3412;color:white">Fitness</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES PREVIEW -->
+    <section id="services" class="section" style="background:rgba(255,255,255,0.6); border-top:1px solid var(--line); border-bottom:1px solid var(--line)">
+        <div class="container">
+            <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+                <div>
+                    <div class="eyebrow">Popular services</div>
+                    <h2 style="font-size:clamp(1.8rem,4vw,2.6rem)" class="mt-2">Make every service <span style="text-decoration:underline; text-decoration-color:#06FFA5; text-decoration-thickness:6px; text-underline-offset:6px">irresistible</span>.</h2>
+                </div>
+                <a href="services.html" class="btn btn-ghost">View all 12 services <i class="fas fa-arrow-right ms-2"></i></a>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4"><div class="service-card card h-100"><img src="../assets/img/placeholders/service-1.svg" class="card-img-top" alt=""><div class="card-price">$35</div><div class="card-body"><h5 class="card-title">Master Haircut & Styling</h5><p class="text-muted small">Precision scissor cut • Hot towel finish • 45 min</p><div class="service-meta"><span><i class="fas fa-clock"></i> 45 min</span><span class="badge rounded-pill" style="background:rgba(124,58,237,0.1); color:#5B21B6">Hair</span></div><a href="main-demo/service-details.html?service=1" class="btn btn-primary w-100 mt-3">View details</a></div></div></div>
+                <div class="col-md-4"><div class="service-card card h-100"><img src="../assets/img/placeholders/service-2.svg" class="card-img-top" alt=""><div class="card-price">$65</div><div class="card-body"><h5 class="card-title">Hydrating Organic Facial</h5><p class="text-muted small">Deep pore cleanse • Botanical mask • 60 min</p><div class="service-meta"><span><i class="fas fa-clock"></i> 60 min</span><span class="badge rounded-pill" style="background:rgba(6,255,165,0.15); color:#065F46">Spa</span></div><a href="main-demo/service-details.html?service=2" class="btn btn-primary w-100 mt-3">View details</a></div></div></div>
+                <div class="col-md-4"><div class="service-card card h-100"><img src="../assets/img/placeholders/service-3.svg" class="card-img-top" alt=""><div class="card-price">$80</div><div class="card-body"><h5 class="card-title">Deep Tissue Hot Stone</h5><p class="text-muted small">Volcanic stone therapy • Essential oils • 90 min</p><div class="service-meta"><span><i class="fas fa-clock"></i> 90 min</span><span class="badge rounded-pill" style="background:rgba(249,115,22,0.12); color:#9A3412">Massage</span></div><a href="main-demo/service-details.html?service=3" class="btn btn-primary w-100 mt-3">View details</a></div></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="section">
+        <div class="container">
+            <div class="section-head fade-in">
+                <div class="eyebrow justify-content-center">Loved by owners</div>
+                <h2>Over 500 businesses trust it.</h2>
+                <p>Real results from real shops — from chairs to treatment rooms.</p>
+            </div>
+            <div class="swiper testimonials-swiper">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide"><div class="testi-card"><div class="stars mb-2">★★★★★</div><p class="quote">“We cut phone time by 80%. Clients love booking at 11pm — and we wake up to a full calendar.”</p><div class="d-flex align-items-center gap-3 mt-3"><img src="../assets/img/placeholders/avatar-1.svg" width="44" height="44" class="rounded-circle" alt=""><div><div class="fw-bold">Maria Lopez</div><small class="text-muted">Owner — Beauty Spa</small></div></div></div></div>
+                    <div class="swiper-slide"><div class="testi-card"><div class="stars mb-2">★★★★★</div><p class="quote">“Bookings up 40% in 2 weeks. The design feels premium — clients pay premium.”</p><div class="d-flex align-items-center gap-3 mt-3"><img src="../assets/img/placeholders/avatar-2.svg" width="44" height="44" class="rounded-circle" alt=""><div><div class="fw-bold">Carlos Méndez</div><small class="text-muted">Owner — Classic Barbershop</small></div></div></div></div>
+                    <div class="swiper-slide"><div class="testi-card"><div class="stars mb-2">★★★★★</div><p class="quote">“Set up in under an hour. Dashboard is chef’s kiss. Even our receptionist figured it out.”</p><div class="d-flex align-items-center gap-3 mt-3"><img src="../assets/img/placeholders/avatar-3.svg" width="44" height="44" class="rounded-circle" alt=""><div><div class="fw-bold">Dr. Ana Rodríguez</div><small class="text-muted">Dental Health Clinic</small></div></div></div></div>
+                </div>
+                <div class="swiper-pagination mt-4"></div>
+                <div class="swiper-button-next"></div><div class="swiper-button-prev"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="pricing" class="section" style="background:linear-gradient(180deg, var(--sand) 0%, #FFFFFF 100%); border-top:1px solid var(--line)">
+        <div class="container">
+            <div class="section-head">
+                <div class="eyebrow justify-content-center">Plans & pricing</div>
+                <h2>One-time payment. Lifetime license.</h2>
+                <p>No subscriptions. No hidden fees. Just a template that pays for itself.</p>
+            </div>
+            <div class="pricing-grid">
+                <div class="col-12 col-lg-4" style="grid-column:span 4">
+                    <div class="price-card h-100">
+                        <h4 class="fw-bold">Starter</h4>
+                        <div class="price-amount">$29 <small class="price-period">/ one-time</small></div>
+                        <ul class="list-unstyled mt-3">
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Up to 50 bookings/mo</li>
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>1 admin user</li>
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Email support</li>
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Basic analytics</li>
+                            <li class="mb-2"><i class="fas fa-times text-danger me-2"></i>No customization</li>
+                        </ul>
+                        <button class="btn btn-ghost w-100 mt-3">Buy now</button>
+                    </div>
+                </div>
+                <div class="col-12 col-lg-4" style="grid-column:span 4">
+                    <div class="price-card featured h-100">
+                        <div class="badge-pop">Most popular</div>
+                        <h4 class="fw-bold">Professional</h4>
+                        <div class="price-amount">$49 <small class="price-period" style="color:rgba(255,255,255,0.7)">/ one-time</small></div>
+                        <ul class="list-unstyled mt-3">
+                            <li class="mb-2"><i class="fas fa-check me-2"></i>Unlimited bookings</li>
+                            <li class="mb-2"><i class="fas fa-check me-2"></i>3 admin users</li>
+                            <li class="mb-2"><i class="fas fa-check me-2"></i>Priority support</li>
+                            <li class="mb-2"><i class="fas fa-check me-2"></i>Advanced analytics</li>
+                            <li class="mb-2"><i class="fas fa-check me-2"></i>Color customization</li>
+                            <li class="mb-2"><i class="fas fa-check me-2"></i>Calendar integration</li>
+                        </ul>
+                        <button class="btn btn-primary w-100 mt-3">Buy now — $49</button>
+                        <small class="d-block text-center mt-2" style="color:rgba(255,255,255,0.6)">30-day money back</small>
+                    </div>
+                </div>
+                <div class="col-12 col-lg-4" style="grid-column:span 4">
+                    <div class="price-card h-100">
+                        <h4 class="fw-bold">Enterprise</h4>
+                        <div class="price-amount">$99 <small class="price-period">/ one-time</small></div>
+                        <ul class="list-unstyled mt-3">
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Unlimited users & bookings</li>
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>24/7 support</li>
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Full analytics</li>
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Complete customization</li>
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Custom development</li>
+                        </ul>
+                        <a href="contact.html" class="btn btn-ghost w-100 mt-3">Contact sales</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ + CTA -->
+    <section id="faq" class="section">
+        <div class="container">
+            <div class="row g-4 align-items-start">
+                <div class="col-lg-5">
+                    <div class="eyebrow">FAQ</div>
+                    <h2 class="mt-2">Answers before you ask.</h2>
+                    <p class="text-muted">Everything about setup, customization, and usage. Still curious? <a href="contact.html" style="color:var(--violet); font-weight:700">Talk to us →</a></p>
+                    <div class="p-3 rounded-4 mt-4" style="background:rgba(124,58,237,0.06); border:1px solid rgba(124,58,237,0.12)">
+                        <div class="small fw-bold"><i class="fas fa-life-ring me-2" style="color:var(--violet)"></i> Need help?</div>
+                        <div class="small text-muted">Docs + email support included. <a href="documentation/index.html" style="color:var(--violet)">Open documentation</a></div>
+                    </div>
+                </div>
+                <div class="col-lg-7">
+                    <div class="accordion" id="faqAccordion">
+                        <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button" data-bs-toggle="collapse" data-bs-target="#faq1">Do I need coding skills?</button></h2><div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion"><div class="accordion-body">No. Drop the files on any hosting, open the docs, and you’re live in under an hour. All content is plain HTML — edit text, images, and colors directly.</div></div></div>
+                        <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#faq2">Can I customize colors & branding?</button></h2><div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">Yes — 4 niche palettes + light/dark + CSS variables. Change --violet / --cyan or pick a niche and everything updates.</div></div></div>
+                        <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#faq3">Does it work with my calendar?</button></h2><div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">Frontend demo uses localStorage. Connect any backend or embed Google Calendar / Calendly — structure is ready for API integration.</div></div></div>
+                        <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#faq4">Can I use it for multiple clients?</button></h2><div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">Yes. Lifetime license, unlimited projects. Perfect for freelancers & agencies.</div></div></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cta-band mt-5">
+                <div class="row align-items-center position-relative" style="z-index:1">
+                    <div class="col-lg-8">
+                        <h2 class="display-5 fw-bold mb-2" style="font-family:'Space Grotesk',sans-serif">Ready to fill your calendar?</h2>
+                        <p class="mb-0" style="color:rgba(255,255,255,0.85)">Launch a premium booking experience today. No subscription, no hassle.</p>
+                    </div>
+                    <div class="col-lg-4 d-flex gap-3 justify-content-lg-end mt-3 mt-lg-0">
+                        <a href="services.html" class="btn btn-light rounded-pill fw-bold px-4"><i class="fas fa-rocket me-2"></i> Get started</a>
+                        <a href="contact.html" class="btn btn-outline-light rounded-pill px-4">Contact sales</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <h5 class="footer-title"><span class="brand-mark me-2" style="width:32px;height:32px; font-size:14px">◈</span> BookingSuite Pro</h5>
+                    <p class="small">The complete booking system for service businesses. Barber · Spa · Clinic · Fitness — one template, every brand.</p>
+                    <div class="social-links d-flex gap-2 mt-3">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-twitter"></i></a><a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-2"><h6 class="footer-title">Product</h6><ul class="list-unstyled small"><li><a href="#bento" class="footer-link">Features</a></li><li><a href="#pricing" class="footer-link">Pricing</a></li><li><a href="services.html" class="footer-link">Services</a></li><li><a href="booking-step-1.html" class="footer-link">Booking flow</a></li></ul></div>
+                <div class="col-6 col-lg-2"><h6 class="footer-title">Company</h6><ul class="list-unstyled small"><li><a href="about.html" class="footer-link">About</a></li><li><a href="blog.html" class="footer-link">Blog</a></li><li><a href="contact.html" class="footer-link">Contact</a></li><li><a href="documentation/index.html" class="footer-link">Documentation</a></li></ul></div>
+                <div class="col-6 col-lg-2"><h6 class="footer-title">Dashboard</h6><ul class="list-unstyled small"><li><a href="../dashboard/login.html" class="footer-link">Login</a></li><li><a href="../dashboard/index.html" class="footer-link">Overview</a></li><li><a href="dashboard/calendar.html" class="footer-link">Calendar</a></li><li><a href="dashboard/customers.html" class="footer-link">Customers</a></li></ul></div>
+                <div class="col-6 col-lg-2"><h6 class="footer-title">Niche</h6><select id="theme-selector" class="form-select form-select-sm"><option value="default">Default</option><option value="barber">Barber</option><option value="spa">Spa</option><option value="clinic">Clinic</option><option value="fitness">Fitness</option></select><small class="text-muted d-block mt-2">Switch brand instantly.</small></div>
+            </div>
+            <hr style="border-color:rgba(255,255,255,0.08)" class="my-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 small">
+                <span class="text-muted">© 2026 BookingSuite Pro. All rights reserved.</span>
+                <span class="d-flex gap-3"><a href="#" class="footer-link">Terms</a><a href="#" class="footer-link">Privacy</a><a href="#" class="footer-link">License</a></span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+    <script src="assets/js/niche-configs.js"></script>
+    <script src="assets/js/bookingsuite.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded',()=>{
+            if(typeof BookingSuite!=='undefined') new BookingSuite();
+            if(typeof Swiper!=='undefined') new Swiper('.testimonials-swiper',{loop:true,autoplay:{delay:5000},pagination:{el:'.swiper-pagination',clickable:true},navigation:{nextEl:'.swiper-button-next',prevEl:'.swiper-button-prev'},breakpoints:{640:{slidesPerView:1},768:{slidesPerView:2,spaceBetween:20},1024:{slidesPerView:3,spaceBetween:20}}});
+        });
+    </script>
+</body>
+</html>

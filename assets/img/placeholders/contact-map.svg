@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <linearGradient id="mapBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <filter id="pinShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#000" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+  <!-- Dark Map Base -->
+  <rect width="800" height="500" rx="16" fill="url(#mapBg)"/>
+  
+  <!-- Stylized Roads & Blocks -->
+  <rect x="40" y="40" width="180" height="120" rx="8" fill="#334155" opacity="0.3"/>
+  <rect x="260" y="40" width="240" height="120" rx="8" fill="#334155" opacity="0.3"/>
+  <rect x="540" y="40" width="220" height="120" rx="8" fill="#334155" opacity="0.3"/>
+
+  <rect x="40" y="200" width="180" height="260" rx="8" fill="#334155" opacity="0.3"/>
+  <rect x="260" y="200" width="240" height="120" rx="8" fill="#334155" opacity="0.3"/>
+  <rect x="260" y="360" width="240" height="100" rx="8" fill="#334155" opacity="0.3"/>
+  <rect x="540" y="200" width="220" height="260" rx="8" fill="#334155" opacity="0.3"/>
+
+  <!-- Water canal / river -->
+  <path d="M 0 350 Q 200 300 400 360 T 800 320" stroke="#0284c7" stroke-width="24" fill="none" opacity="0.4"/>
+
+  <!-- Main Arterial Road with Glow -->
+  <line x1="240" y1="0" x2="240" y2="500" stroke="#475569" stroke-width="18"/>
+  <line x1="520" y1="0" x2="520" y2="500" stroke="#475569" stroke-width="18"/>
+  <line x1="0" y1="180" x2="800" y2="180" stroke="#6366f1" stroke-width="8" opacity="0.8"/>
+  <line x1="0" y1="340" x2="800" y2="340" stroke="#475569" stroke-width="14"/>
+
+  <!-- Radar Pulse around venue location -->
+  <circle cx="380" cy="260" r="60" stroke="#6366f1" stroke-width="2" fill="#6366f1" fill-opacity="0.1"/>
+  <circle cx="380" cy="260" r="35" stroke="#6366f1" stroke-width="2" fill="#6366f1" fill-opacity="0.2"/>
+
+  <!-- Location Pin -->
+  <g filter="url(#pinShadow)" transform="translate(360, 200)">
+    <path d="M 20 0 C 8.95 0 0 8.95 0 20 C 0 35 20 55 20 55 C 20 55 40 35 40 20 C 40 8.95 31.05 0 20 0 Z" fill="#ef4444"/>
+    <circle cx="20" cy="20" r="8" fill="#ffffff"/>
+  </g>
+
+  <!-- Glass Location Card Overlay -->
+  <g transform="translate(430, 220)">
+    <rect width="320" height="110" rx="14" fill="#0f172a" fill-opacity="0.92" stroke="rgba(255,255,255,0.15)" stroke-width="1.5"/>
+    <text x="20" y="32" fill="#ffffff" font-family="system-ui" font-size="15" font-weight="700">BookingSuite Headquarters</text>
+    <text x="20" y="54" fill="#94a3b8" font-family="system-ui" font-size="12">123 Innovation Avenue, Suite 400</text>
+    <text x="20" y="74" fill="#38bdf8" font-family="system-ui" font-size="12">Downtown Financial District, NY 10001</text>
+    <text x="20" y="94" fill="#34d399" font-family="system-ui" font-size="11" font-weight="600">● Open Today: 8:00 AM – 8:00 PM</text>
+  </g>
+</svg>

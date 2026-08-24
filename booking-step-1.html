@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book - Step 1 | BookingSuite Pro</title>
+    <meta name="description" content="Select your service and date - BookingSuite Pro">
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Flatpickr -->
+    <link href="assets/vendors/flatpickr/flatpickr.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="assets/css/bookingsuite.css?v=20240824b" rel="stylesheet">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="assets/img/favicon.ico">
+</head>
+<body data-bs-theme="light" data-theme="default">
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="index.html"><span class="brand-mark">◈</span> BookingSuite Pro</a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><i class="fas fa-bars"></i></button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        <li class="nav-item"><a class="nav-link" href="dashboard/login.html">Dashboard</a></li>
+        <li class="nav-item ms-lg-2 dropdown"><button class="btn btn-ghost dropdown-toggle" data-bs-toggle="dropdown"><i class="fas fa-palette me-1"></i> Theme</button><ul class="dropdown-menu dropdown-menu-end"><li><button class="dropdown-item" data-theme-value="default">Default</button></li><li><button class="dropdown-item" data-theme-value="light">Light</button></li><li><button class="dropdown-item" data-theme-value="dark">Dark</button></li><li><hr class="dropdown-divider"></li><li><button class="dropdown-item" data-niche-value="barber">Barber</button></li><li><button class="dropdown-item" data-niche-value="spa">Spa</button></li><li><button class="dropdown-item" data-niche-value="clinic">Clinic</button></li><li><button class="dropdown-item" data-niche-value="fitness">Fitness</button></li></ul></div></li>
+        <li class="nav-item ms-lg-2"><a href="booking-step-1.html" class="btn btn-primary">Book now <i class="fas fa-arrow-right ms-2"></i></a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+    <!-- Booking Progress -->
+    <section class="py-4 bg-light border-bottom">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div class="d-flex align-items-center">
+                            <div class="progress-step active">
+                                <div class="step-number">1</div>
+                                <div class="step-label">Service & Date</div>
+                            </div>
+                            <div class="progress-line"></div>
+                            <div class="progress-step">
+                                <div class="step-number">2</div>
+                                <div class="step-label">Customer Details</div>
+                            </div>
+                            <div class="progress-line"></div>
+                            <div class="progress-step">
+                                <div class="step-number">3</div>
+                                <div class="step-label">Confirmation</div>
+                            </div>
+                        </div>
+                        <div class="text-muted">
+                            <i class="fas fa-clock me-1"></i>1-3 minutes
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Step 1 Content -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8">
+                    <!-- Service Selection -->
+                    <div class="card shadow-sm mb-4">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="mb-0">
+                                <i class="fas fa-spa me-2"></i>Select a Service
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row" id="servicesList">
+                                <!-- Services will be loaded dynamically -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Date and Time Selection -->
+                    <div class="card shadow-sm mb-4" id="dateTimeSection" style="display: none;">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="mb-0">
+                                <i class="fas fa-calendar me-2"></i>Select Date & Time
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-bold">Date</label>
+                                    <input type="text" id="bookingDate" class="form-control" placeholder="Select a date">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-bold">Time</label>
+                                    <select id="bookingTime" class="form-select" disabled>
+                                        <option value="">Select a date first</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div id="timeSlots" class="time-slots-container mt-3">
+                                <!-- Time slots will be generated dynamically -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Booking Summary -->
+                <div class="col-lg-4">
+                    <div class="card shadow-sm sticky-top" style="top: 100px;">
+                        <div class="card-header bg-light">
+                            <h5 class="mb-0">
+                                <i class="fas fa-clipboard-list me-2"></i>Booking Summary
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <div id="bookingSummary">
+                                <div id="noSelection" class="text-center text-muted py-4">
+                                    <i class="fas fa-hand-pointer fa-2x mb-3"></i>
+                                    <p>Select a service to get started</p>
+                                </div>
+                                <div id="selectedService" style="display: none;">
+                                    <div class="mb-3">
+                                        <h6 class="fw-bold mb-1">Service</h6>
+                                        <p id="serviceName" class="mb-0 text-muted"></p>
+                                    </div>
+                                    <div class="mb-3">
+                                        <h6 class="fw-bold mb-1">Duration</h6>
+                                        <p id="serviceDuration" class="mb-0 text-muted"></p>
+                                    </div>
+                                    <div class="mb-3">
+                                        <h6 class="fw-bold mb-1">Date</h6>
+                                        <p id="serviceDate" class="mb-0 text-muted">To be selected</p>
+                                    </div>
+                                    <div class="mb-3">
+                                        <h6 class="fw-bold mb-1">Time</h6>
+                                        <p id="serviceTime" class="mb-0 text-muted">To be selected</p>
+                                    </div>
+                                    <hr>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <h6 class="fw-bold mb-0">Total</h6>
+                                        <h5 id="totalPrice" class="text-primary fw-bold mb-0"></h5>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-light">
+                            <button id="continueBtn" class="btn btn-primary w-100" disabled>
+                                Continue <i class="fas fa-arrow-right ms-2"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h5 class="fw-bold mb-3">
+                        <i class="fas fa-calendar-check me-2"></i>BookingSuite Pro
+                    </h5>
+                    <p>The complete solution for managing online service bookings. Perfect for businesses of any size.</p>
+                    <div class="social-links">
+                        <a href="#" class="text-white me-3"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h6 class="fw-bold mb-3">Links</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="text-light text-decoration-none">Home</a></li>
+                        <li><a href="services.html" class="text-light text-decoration-none">Services</a></li>
+                        <li><a href="about.html" class="text-light text-decoration-none">About</a></li>
+                        <li><a href="contact.html" class="text-light text-decoration-none">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h6 class="fw-bold mb-3">Services</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="services.html" class="text-light text-decoration-none">Barber Shop</a></li>
+                        <li><a href="services.html" class="text-light text-decoration-none">Spa</a></li>
+                        <li><a href="services.html" class="text-light text-decoration-none">Clinic</a></li>
+                        <li><a href="services.html" class="text-light text-decoration-none">Fitness</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <h6 class="fw-bold mb-3">Contact</h6>
+                    <p><i class="fas fa-map-marker-alt me-2"></i>123 Main Street, City</p>
+                    <p><i class="fas fa-phone me-2"></i>+1 234 567 890</p>
+                    <p><i class="fas fa-envelope me-2"></i>info@bookingsuitepro.com</p>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="mb-0">&copy; 2024 BookingSuite Pro. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <a href="#" class="text-light text-decoration-none me-3">Terms</a>
+                    <a href="#" class="text-light text-decoration-none">Privacy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Flatpickr -->
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.js"></script>
+    <!-- Booking Suite JS -->
+    <script src="assets/js/bookingsuite.js"></script>
+
+    <script>
+        // Initialize booking step 1
+        document.addEventListener('DOMContentLoaded', function() {
+            const bookingSuite = new BookingSuite();
+            bookingSuite.initBookingStep1();
+        });
+    </script>
+</body>
+</html>

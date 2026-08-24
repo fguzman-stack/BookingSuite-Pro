@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Your Appointment — Step 1 | BookingSuite Pro</title>
+    <meta name="description" content="Select your service and preferred date — BookingSuite Pro booking flow.">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.css" rel="stylesheet">
+    <link href="../assets/css/bookingsuite.css?v=20260824" rel="stylesheet">
+
+    <style>
+        body { padding-top: var(--nav-h); }
+        .booking-page-bg {
+            min-height: calc(100vh - var(--nav-h));
+            background:
+                radial-gradient(700px 500px at 0% 0%, rgba(124,58,237,0.10), transparent 60%),
+                radial-gradient(600px 400px at 100% 100%, rgba(6,255,165,0.08), transparent 60%),
+                var(--sand);
+            padding: 40px 0 80px;
+        }
+
+        /* Progress bar */
+        .booking-progress {
+            background: rgba(255,255,255,0.9);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--line);
+            padding: 14px 0;
+            position: sticky;
+            top: var(--nav-h);
+            z-index: 100;
+        }
+        html[data-bs-theme="dark"] .booking-progress {
+            background: rgba(10,10,15,0.9);
+        }
+        .progress-steps {
+            display: flex;
+            align-items: center;
+            gap: 0;
+        }
+        .progress-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+        .step-number {
+            width: 40px; height: 40px;
+            border-radius: 999px;
+            background: var(--paper);
+            border: 2px solid var(--line);
+            color: var(--muted);
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: .95rem;
+            display: grid; place-items: center;
+            transition: all .3s var(--ease);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+        .step-label {
+            font-size: .75rem;
+            font-weight: 600;
+            color: var(--muted);
+            white-space: nowrap;
+        }
+        .progress-step.active .step-number {
+            background: linear-gradient(135deg, var(--violet), var(--violet-2));
+            color: white;
+            border-color: transparent;
+            box-shadow: 0 8px 20px rgba(124,58,237,0.35);
+        }
+        .progress-step.active .step-label { color: var(--violet); }
+        .progress-step.completed .step-number {
+            background: var(--cyan);
+            color: #0A0A0F;
+            border-color: transparent;
+        }
+        .progress-step.completed .step-label { color: var(--ink); }
+        .step-line {
+            flex: 1;
+            height: 2px;
+            background: var(--line);
+            border-radius: 99px;
+            min-width: 40px;
+            margin: 0 4px;
+            margin-bottom: 20px;
+        }
+
+        /* Service selection */
+        .service-item {
+            border: 2px solid var(--line);
+            border-radius: var(--radius-lg);
+            padding: 16px 18px;
+            cursor: pointer;
+            transition: all .22s var(--ease);
+            background: var(--paper);
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .service-item:hover {
+            border-color: var(--violet);
+            transform: translateX(4px);
+            box-shadow: var(--shadow-soft);
+        }
+        .service-item.selected {
+            border-color: var(--violet);
+            background: rgba(124,58,237,0.05);
+            box-shadow: 0 0 0 1px var(--violet), var(--shadow-soft);
+        }
+        .service-item-icon {
+            width: 46px; height: 46px;
+            border-radius: 12px;
+            background: rgba(124,58,237,0.10);
+            color: var(--violet);
+            display: grid; place-items: center;
+            font-size: 18px;
+            flex-shrink: 0;
+            border: 1px solid rgba(124,58,237,0.12);
+            transition: all .22s;
+        }
+        .service-item.selected .service-item-icon {
+            background: linear-gradient(135deg, var(--violet), var(--violet-2));
+            color: white;
+            border-color: transparent;
+        }
+        .service-item-info { flex: 1; min-width: 0; }
+        .service-item-name { font-weight: 700; font-size: 1rem; font-family: 'Space Grotesk', sans-serif; color: var(--ink); }
+        .service-item-desc { font-size: .84rem; color: var(--muted); margin: 2px 0 6px; }
+        .service-item-meta { display: flex; gap: 10px; align-items: center; }
+        .service-meta-pill {
+            font-size: .78rem; font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 999px;
+            background: rgba(10,10,15,0.05);
+            color: var(--muted);
+            border: 1px solid var(--line);
+        }
+        .service-item-price {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--violet);
+            white-space: nowrap;
+        }
+        .service-item-check {
+            width: 22px; height: 22px;
+            border-radius: 999px;
+            border: 2px solid var(--line);
+            background: var(--paper);
+            display: grid; place-items: center;
+            flex-shrink: 0;
+            transition: all .22s;
+        }
+        .service-item.selected .service-item-check {
+            background: var(--violet);
+            border-color: var(--violet);
+            color: white;
+        }
+
+        /* Time slots */
+        .time-slot {
+            border-radius: 12px !important;
+            border: 1.5px solid var(--line) !important;
+            font-weight: 700;
+            font-size: .9rem;
+            padding: .55rem 1rem;
+            color: var(--ink);
+            background: var(--paper);
+            transition: all .18s var(--ease);
+        }
+        .time-slot:hover:not(:disabled) {
+            border-color: var(--violet) !important;
+            color: var(--violet);
+            background: rgba(124,58,237,0.05);
+        }
+        .time-slot.active {
+            background: linear-gradient(135deg, var(--violet), var(--violet-2)) !important;
+            color: white !important;
+            border-color: transparent !important;
+            box-shadow: 0 6px 16px rgba(124,58,237,0.3);
+        }
+        .time-slot:disabled {
+            opacity: .4; cursor: not-allowed;
+            text-decoration: line-through;
+        }
+
+        /* Booking card panels */
+        .booking-panel {
+            background: var(--paper);
+            border: 1px solid var(--line);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-soft);
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+        .booking-panel-header {
+            padding: 18px 22px;
+            border-bottom: 1px solid var(--line);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .booking-panel-icon {
+            width: 38px; height: 38px;
+            border-radius: 10px;
+            background: rgba(124,58,237,0.10);
+            color: var(--violet);
+            display: grid; place-items: center;
+            font-size: 15px;
+            border: 1px solid rgba(124,58,237,0.12);
+        }
+        .booking-panel-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--ink);
+            margin: 0;
+        }
+        .booking-panel-body { padding: 22px; }
+
+        /* Summary card */
+        .summary-card {
+            background: var(--paper);
+            border: 1px solid var(--line);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-medium);
+            overflow: hidden;
+            position: sticky;
+            top: calc(var(--nav-h) + 72px);
+        }
+        .summary-header {
+            background: linear-gradient(135deg, var(--violet), var(--violet-2));
+            padding: 20px 22px;
+            color: white;
+        }
+        .summary-body { padding: 20px 22px; }
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 11px 0;
+            border-bottom: 1px solid var(--line);
+            font-size: .9rem;
+        }
+        .summary-row:last-of-type { border-bottom: none; }
+        .summary-label { color: var(--muted); font-weight: 500; }
+        .summary-value { font-weight: 700; color: var(--ink); text-align: right; }
+        .summary-total-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 22px;
+            border-top: 1px solid var(--line);
+            background: rgba(124,58,237,0.04);
+        }
+        .summary-total-amount {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: var(--violet);
+        }
+        .summary-footer { padding: 16px 22px 20px; }
+
+        /* Empty state */
+        .empty-state {
+            text-align: center;
+            padding: 32px 20px;
+            color: var(--muted);
+        }
+        .empty-state i {
+            font-size: 2.5rem;
+            opacity: .3;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        /* Flatpickr custom */
+        .flatpickr-calendar { border-radius: var(--radius-lg); box-shadow: var(--shadow-medium); border: 1px solid var(--line); }
+        #bookingDate { cursor: pointer; background: var(--paper); color: var(--ink); border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 14px; font-weight: 600; transition: border-color .2s; }
+        #bookingDate:focus { border-color: var(--violet); outline: none; }
+
+        /* Form inputs */
+        .form-label { font-weight: 600; font-size: .88rem; color: var(--ink); margin-bottom: 6px; }
+        .form-control, .form-select {
+            border-radius: 12px;
+            border: 1.5px solid var(--line);
+            background: var(--paper);
+            color: var(--ink);
+            padding: 10px 14px;
+            font-size: .95rem;
+        }
+        .form-control:focus, .form-select:focus {
+            border-color: var(--violet);
+            box-shadow: 0 0 0 3px rgba(124,58,237,0.12);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <span class="brand-mark">◈</span> BookingSuite Pro
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                    <li class="nav-item ms-lg-2 dropdown">
+                        <button class="btn btn-ghost dropdown-toggle" data-bs-toggle="dropdown">
+                            <i class="fas fa-palette me-1"></i> Theme
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><h6 class="dropdown-header">Mode</h6></li>
+                            <li><button class="dropdown-item" data-theme-value="light"><i class="fas fa-sun me-2 text-warning"></i>Light</button></li>
+                            <li><button class="dropdown-item" data-theme-value="dark"><i class="fas fa-moon me-2" style="color:var(--violet)"></i>Dark</button></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><h6 class="dropdown-header">Niche</h6></li>
+                            <li><button class="dropdown-item" data-niche-value="barber"><i class="fas fa-cut me-2"></i>Barber Shop</button></li>
+                            <li><button class="dropdown-item" data-niche-value="spa"><i class="fas fa-spa me-2"></i>Wellness Spa</button></li>
+                            <li><button class="dropdown-item" data-niche-value="clinic"><i class="fas fa-user-md me-2"></i>Medical Clinic</button></li>
+                            <li><button class="dropdown-item" data-niche-value="fitness"><i class="fas fa-dumbbell me-2"></i>Fitness Center</button></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><button class="dropdown-item" data-theme-value="default"><i class="fas fa-rotate-left me-2 text-muted"></i>Reset to default</button></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item ms-lg-2">
+                        <a href="booking-step-1.html" class="btn btn-primary">
+                            Book now <i class="fas fa-arrow-right ms-2"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Progress Bar -->
+    <div class="booking-progress">
+        <div class="container">
+            <div class="d-flex align-items-center justify-content-between">
+                <div class="progress-steps d-flex align-items-center" style="gap:0">
+                    <div class="progress-step active">
+                        <div class="step-number"><i class="fas fa-spa fa-sm"></i></div>
+                        <div class="step-label">Service &amp; Date</div>
+                    </div>
+                    <div class="step-line"></div>
+                    <div class="progress-step">
+                        <div class="step-number">2</div>
+                        <div class="step-label">Your Details</div>
+                    </div>
+                    <div class="step-line"></div>
+                    <div class="progress-step">
+                        <div class="step-number">3</div>
+                        <div class="step-label">Confirmation</div>
+                    </div>
+                </div>
+                <div class="d-none d-sm-flex align-items-center gap-2 text-muted small fw-semibold">
+                    <i class="fas fa-clock" style="color:var(--violet)"></i>
+                    Takes ~2 minutes
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main content -->
+    <div class="booking-page-bg">
+        <div class="container">
+            <!-- Page title -->
+            <div class="mb-4">
+                <div class="eyebrow mb-2">Step 1 of 3</div>
+                <h1 style="font-size:clamp(1.6rem,4vw,2.2rem)">Choose a service &amp; date</h1>
+                <p class="text-muted">Select the service you'd like, pick your date, and choose a time that works for you.</p>
+            </div>
+
+            <div class="row g-4 align-items-start">
+                <!-- LEFT COLUMN -->
+                <div class="col-lg-8">
+
+                    <!-- SERVICE SELECTION -->
+                    <div class="booking-panel">
+                        <div class="booking-panel-header">
+                            <div class="booking-panel-icon"><i class="fas fa-spa"></i></div>
+                            <h2 class="booking-panel-title">Select a Service</h2>
+                        </div>
+                        <div class="booking-panel-body">
+                            <div id="servicesList" class="d-flex flex-column gap-2">
+                                <!-- Populated by JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- DATE & TIME SELECTION -->
+                    <div class="booking-panel" id="dateTimeSection" style="display:none">
+                        <div class="booking-panel-header">
+                            <div class="booking-panel-icon"><i class="fas fa-calendar-days"></i></div>
+                            <h2 class="booking-panel-title">Select Date &amp; Time</h2>
+                        </div>
+                        <div class="booking-panel-body">
+                            <div class="row g-3 mb-4">
+                                <div class="col-md-6">
+                                    <label class="form-label">
+                                        <i class="fas fa-calendar me-1" style="color:var(--violet)"></i>
+                                        Preferred Date
+                                    </label>
+                                    <input type="text" id="bookingDate" class="form-control w-100" placeholder="Pick a date…" readonly>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">
+                                        <i class="fas fa-clock me-1" style="color:var(--violet)"></i>
+                                        Available Times
+                                    </label>
+                                    <div class="text-muted small mt-2 pt-1">Select a date first to see available slots.</div>
+                                </div>
+                            </div>
+
+                            <div id="timeSlots" class="d-flex flex-wrap gap-2" style="display:none!important">
+                                <!-- populated after date pick -->
+                            </div>
+                            <div id="timeSlotsLabel" class="form-label mb-2" style="display:none">
+                                <i class="fas fa-bolt me-1" style="color:var(--violet)"></i>
+                                Available time slots
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- RIGHT COLUMN — SUMMARY -->
+                <div class="col-lg-4">
+                    <div class="summary-card">
+                        <div class="summary-header">
+                            <div class="d-flex align-items-center gap-2 mb-1">
+                                <i class="fas fa-clipboard-list"></i>
+                                <span class="fw-bold" style="font-family:'Space Grotesk',sans-serif">Booking Summary</span>
+                            </div>
+                            <div class="small" style="opacity:.8">Your selections appear here</div>
+                        </div>
+
+                        <div class="summary-body">
+                            <!-- Empty state -->
+                            <div id="noSelection" class="empty-state">
+                                <i class="fas fa-hand-pointer"></i>
+                                <p class="fw-semibold mb-1">Nothing selected yet</p>
+                                <p class="small">Choose a service from the left to get started.</p>
+                            </div>
+
+                            <!-- Selected summary -->
+                            <div id="selectedService" style="display:none">
+                                <div class="summary-row">
+                                    <span class="summary-label"><i class="fas fa-tag me-1"></i> Service</span>
+                                    <span class="summary-value" id="serviceName">—</span>
+                                </div>
+                                <div class="summary-row">
+                                    <span class="summary-label"><i class="fas fa-clock me-1"></i> Duration</span>
+                                    <span class="summary-value" id="serviceDuration">—</span>
+                                </div>
+                                <div class="summary-row">
+                                    <span class="summary-label"><i class="fas fa-calendar me-1"></i> Date</span>
+                                    <span class="summary-value" id="serviceDate">Not selected</span>
+                                </div>
+                                <div class="summary-row">
+                                    <span class="summary-label"><i class="fas fa-clock me-1"></i> Time</span>
+                                    <span class="summary-value" id="serviceTime">Not selected</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="summary-total-row" id="summaryTotal" style="display:none">
+                            <span class="fw-bold">Total</span>
+                            <span class="summary-total-amount" id="totalPrice">$0</span>
+                        </div>
+
+                        <div class="summary-footer">
+                            <button id="continueBtn" class="btn btn-primary w-100 py-3" disabled>
+                                Continue to details <i class="fas fa-arrow-right ms-2"></i>
+                            </button>
+                            <div class="d-flex align-items-center justify-content-center gap-1 mt-3 small text-muted">
+                                <i class="fas fa-shield-halved" style="color:var(--violet)"></i>
+                                Free cancellation · No deposit required
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <h5 class="footer-title"><span class="brand-mark me-2" style="width:30px;height:30px;font-size:13px">◈</span> BookingSuite Pro</h5>
+                    <p class="small">The complete booking system for service businesses. Barber · Spa · Clinic · Fitness.</p>
+                    <div class="social-links d-flex gap-2 mt-3">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <h6 class="footer-title">Navigate</h6>
+                    <ul class="list-unstyled small">
+                        <li><a href="index.html" class="footer-link">Home</a></li>
+                        <li><a href="services.html" class="footer-link">Services</a></li>
+                        <li><a href="about.html" class="footer-link">About</a></li>
+                        <li><a href="contact.html" class="footer-link">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <h6 class="footer-title">Booking</h6>
+                    <ul class="list-unstyled small">
+                        <li><a href="booking-step-1.html" class="footer-link">Book now</a></li>
+                        <li><a href="../dashboard/login.html" class="footer-link">Dashboard</a></li>
+                        <li><a href="../documentation/index.html" class="footer-link">Documentation</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr style="border-color:rgba(255,255,255,0.08)" class="my-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 small">
+                <span class="text-muted">© 2026 BookingSuite Pro. All rights reserved.</span>
+                <span class="d-flex gap-3"><a href="#" class="footer-link">Terms</a><a href="#" class="footer-link">Privacy</a></span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.js"></script>
+    <script src="../assets/js/niche-configs.js"></script>
+    <script src="../assets/js/bookingsuite.js"></script>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function () {
+        // Init main BookingSuite (handles theme restore + nav scrolled + animations)
+        const bs = new BookingSuite();
+
+        // Load niche services
+        const niche = localStorage.getItem('currentNiche') || 'barber';
+        const config = window.nicheConfigs && window.nicheConfigs[niche];
+        const services = config ? config.services : [
+            { id: 'service-1', name: 'Master Haircut & Styling', description: 'Precision scissor cut · Hot towel finish', duration: 45, price: 35, category: 'hair' },
+            { id: 'service-2', name: 'Hydrating Organic Facial',  description: 'Deep pore cleanse · Botanical mask',     duration: 60, price: 65, category: 'facial' },
+            { id: 'service-3', name: 'Deep Tissue Hot Stone',     description: 'Volcanic stone therapy · Essential oils', duration: 90, price: 80, category: 'massage' }
+        ];
+
+        const iconMap = {
+            hair:'cut', beard:'user-tie', shave:'star', combo:'star', massage:'spa',
+            facial:'face-smile', body:'hand-sparkles', aromatherapy:'leaf',
+            consultation:'user-md', checkup:'stethoscope', vaccination:'syringe',
+            diagnostic:'microscope', followup:'clipboard-check', training:'dumbbell',
+            class:'users', yoga:'om', nutrition:'apple-alt', assessment:'chart-line', recovery:'heart-pulse'
+        };
+
+        const servicesList = document.getElementById('servicesList');
+        let selectedService = null;
+        let selectedTime    = null;
+
+        // Render service items
+        servicesList.innerHTML = services.map(s => `
+            <div class="service-item" data-service-id="${s.id}" tabindex="0" role="button" aria-label="Select ${s.name}">
+                <div class="service-item-icon"><i class="fas fa-${iconMap[s.category] || 'circle'}"></i></div>
+                <div class="service-item-info">
+                    <div class="service-item-name">${s.name}</div>
+                    <div class="service-item-desc">${s.description}</div>
+                    <div class="service-item-meta">
+                        <span class="service-meta-pill"><i class="fas fa-clock me-1"></i>${s.duration} min</span>
+                        <span class="service-meta-pill" style="background:rgba(124,58,237,0.08);color:var(--violet);border-color:rgba(124,58,237,0.15)">${s.category}</span>
+                    </div>
+                </div>
+                <div class="service-item-price ms-2">$${s.price}</div>
+                <div class="service-item-check ms-1">
+                    <i class="fas fa-check" style="font-size:.65rem;display:none"></i>
+                </div>
+            </div>
+        `).join('');
+
+        // Service selection
+        document.querySelectorAll('.service-item').forEach(item => {
+            const handler = () => {
+                const id = item.dataset.serviceId;
+                const svc = services.find(s => s.id === id || String(s.id) === id);
+                if (!svc) return;
+                selectedService = svc;
+
+                // Update UI
+                document.querySelectorAll('.service-item').forEach(el => {
+                    el.classList.remove('selected');
+                    el.querySelector('.service-item-check i').style.display = 'none';
+                });
+                item.classList.add('selected');
+                item.querySelector('.service-item-check i').style.display = '';
+
+                // Show summary
+                document.getElementById('noSelection').style.display = 'none';
+                document.getElementById('selectedService').style.display = 'block';
+                document.getElementById('summaryTotal').style.display = 'flex';
+                document.getElementById('serviceName').textContent = svc.name;
+                document.getElementById('serviceDuration').textContent = svc.duration + ' minutes';
+                document.getElementById('totalPrice').textContent = '$' + svc.price;
+
+                // Show date/time section
+                document.getElementById('dateTimeSection').style.display = 'block';
+
+                // Scroll to date
+                setTimeout(() => {
+                    document.getElementById('dateTimeSection').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }, 100);
+
+                checkContinue();
+            };
+            item.addEventListener('click', handler);
+            item.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') handler(); });
+        });
+
+        // Flatpickr date
+        const fp = flatpickr('#bookingDate', {
+            minDate: 'today',
+            maxDate: new Date().fp_incr(30),
+            disable: [d => d.getDay() === 0], // no Sundays
+            dateFormat: 'Y-m-d',
+            onChange: (dates, str) => {
+                document.getElementById('serviceDate').textContent = dates[0].toLocaleDateString('en-US', { weekday:'long', year:'numeric', month:'long', day:'numeric' });
+                loadTimeSlots(str);
+            }
+        });
+
+        function loadTimeSlots(date) {
+            const times = ['09:00','09:30','10:00','10:30','11:00','11:30','14:00','14:30','15:00','15:30','16:00','17:00','18:00'];
+            const el = document.getElementById('timeSlots');
+            const lbl = document.getElementById('timeSlotsLabel');
+            lbl.style.display = '';
+            el.style.display = '';
+            el.style.removeProperty('display'); // override the !important on the placeholder
+
+            // Reset selected time on date change
+            selectedTime = null;
+            document.getElementById('serviceTime').textContent = 'Not selected';
+            checkContinue();
+
+            el.innerHTML = times.map(t => {
+                const taken = Math.random() < 0.25;
+                return `<button class="btn time-slot${taken ? '' : ''}" data-time="${t}"${taken ? ' disabled' : ''}>${t}</button>`;
+            }).join('');
+
+            el.querySelectorAll('.time-slot:not(:disabled)').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    el.querySelectorAll('.time-slot').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    selectedTime = btn.dataset.time;
+                    document.getElementById('serviceTime').textContent = btn.dataset.time;
+                    checkContinue();
+                });
+            });
+        }
+
+        function checkContinue() {
+            const ready = selectedService && selectedTime;
+            document.getElementById('continueBtn').disabled = !ready;
+        }
+
+        // Continue button
+        document.getElementById('continueBtn').addEventListener('click', () => {
+            if (!selectedService || !selectedTime) return;
+            sessionStorage.setItem('booking-service', JSON.stringify(selectedService));
+            sessionStorage.setItem('booking-time', selectedTime);
+            sessionStorage.setItem('booking-date', document.getElementById('serviceDate').textContent);
+            window.location.href = 'booking-step-2.html';
+        });
+    });
+    </script>
+</body>
+</html>
